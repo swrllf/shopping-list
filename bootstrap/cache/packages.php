@@ -1,4 +1,11 @@
 <?php return array (
+  'acolyte/laravel-security' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Acolyte\\LaravelSecurity\\LaravelSecurityServiceProvider',
+    ),
+  ),
   'laravel/breeze' => 
   array (
     'providers' => 

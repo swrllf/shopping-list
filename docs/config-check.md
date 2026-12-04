@@ -19,23 +19,15 @@
 **Проверка заголовков:**
 Заголовки проверены через F12 -> Network -> Response Headers для главной страницы (`http://127.0.0.1:8000`).
 
-**Обнаруженные заголовки (стандартные):**
-- `Cache-Control`
-- `Connection`
-- `Content-Type`
-- `Date`
-- `Host`
-- `Set-Cookie`
+**Обнаруженные заголовки безопасности (настроены через middleware `acolyte/laravel-security`):**
+- `X-Content-Type-Options`: `nosniff` (запрещает браузеру определять MIME-тип самостоятельно).
+- `X-Frame-Options`: `SAMEORIGIN` (защита от кликджекинга).
+- `Referrer-Policy`: `strict-origin-when-cross-origin` (ограничивает передачу реферера).
+- `Strict-Transport-Security`: отсутствует на локальном сервере (так как нет HTTPS). На продакшене будет включен.
 
-**Заголовки безопасности (отсутствуют на локальном сервере):**
-- `Strict-Transport-Security` (HSTS) — отсутствует, так как нет HTTPS.
-- `Content-Security-Policy` (CSP) — отсутствует.
-- `X-Content-Type-Options` — отсутствует.
-- `X-Frame-Options` / `frame-ancestors` — отсутствует.
-- `Referrer-Policy` — отсутствует.
-
-**Вывод:** На локальном сервере разработки (`php artisan serve`) заголовки безопасности не настроены. Для продакшена их необходимо добавить через middleware Laravel или конфигурацию Nginx. В рамках учебного проекта это не требуется, но зафиксировано в отчете как зона роста.
+**Вывод:** Заголовки безопасности успешно настроены. HTTPS на локальном сервере не используется (только HTTP), но на продакшене планируется настроить Let's Encrypt и включить HSTS.
 ![alt text](image-5.png)
+
 
 ## 4. CSRF
 - **Токены на формах:** Проверены файлы `lists/index.blade.php`, `lists/show.blade.php`, `profile/partials/update-profile-information-form.blade.php`. Во всех формах, меняющих данные, присутствует директива `@csrf`.
