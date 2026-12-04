@@ -22,6 +22,7 @@ class ShoppingListController extends Controller
     {
         // Берем списки только текущего пользователя
         $myLists = \App\Models\ShoppingList::where('user_id', auth()->id())->get();
+    
 
         return view('lists.index', compact('myLists'));
     }
