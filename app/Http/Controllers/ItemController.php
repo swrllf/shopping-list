@@ -9,29 +9,38 @@ use Illuminate\Support\Facades\Auth;
 
 class ItemController extends Controller
 {
-    // Пункт 2 и 5: Добавляем товар только в свой список
+    // Добавляем товар (владелец ИЛИ участник ИЛИ админ)
     public function store(Request $request, ShoppingList $shoppingList)
     {
-        if ($shoppingList->user_id !== Auth::id()) {
+        $isOwner = $shoppingList->user_id === Auth::id();
+        $isMember = $shoppingList->members->contains(Auth::id());
+        $isAdmin = Auth::user()->isAdmin();
+
+        if (!$isOwner && !$isMember && !$isAdmin) {
             abort(404);
         }
 
-        $data = $request->validate(['name' => 'required|string|max:255']);
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'category' => 'required|string|max:255',
-            'priority' => 'required|string|in:normal,desired,urgent', // Новая строка
+            'priority' => 'required|string|in:normal,desired,urgent',
         ]);
+        
         $shoppingList->items()->create($data);
 
         return back();
     }
 
-    // Отметить "куплено"
+    // Отметить "куплено" (владелец ИЛИ участник ИЛИ админ)
     public function toggle(Item $item)
     {
-        // Проверка владельца через связь
-        if ($item->shoppingList->user_id !== Auth::id()) {
+        $list = $item->shoppingList;
+        
+        $isOwner = $list->user_id === Auth::id();
+        $isMember = $list->members->contains(Auth::id());
+        $isAdmin = Auth::user()->isAdmin();
+
+        if (!$isOwner && !$isMember && !$isAdmin) {
             abort(404);
         }
 
@@ -39,12 +48,19 @@ class ItemController extends Controller
         return back();
     }
 
-    // Удалить
+    // Удалить (владелец ИЛИ участник ИЛИ админ)
     public function destroy(Item $item)
     {
-        if ($item->shoppingList->user_id !== Auth::id()) {
+        $list = $item->shoppingList;
+        
+        $isOwner = $list->user_id === Auth::id();
+        $isMember = $list->members->contains(Auth::id());
+        $isAdmin = Auth::user()->isAdmin();
+
+        if (!$isOwner && !$isMember && !$isAdmin) {
             abort(404);
         }
+        
         $item->delete();
         return back();
     }

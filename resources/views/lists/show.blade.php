@@ -1,9 +1,20 @@
 <x-app-layout>
     <x-slot name="header">
+    <div class="flex justify-between items-center">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             Список: {{ $shoppingList->title }}
         </h2>
-    </x-slot>
+        <div class="text-sm text-gray-500">
+            Участники: 
+            @foreach($shoppingList->members as $member)
+                {{ $member->name }}@if(!$loop->last), @endif
+            @endforeach
+            @if($shoppingList->members->isEmpty())
+                (пока никого)
+            @endif
+        </div>
+    </div>
+</x-slot>
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">

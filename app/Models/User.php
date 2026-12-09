@@ -30,10 +30,10 @@ class User extends Authenticatable
         ];
     }
         // Связь: у пользователя много списков
-    public function shoppingLists(): \Illuminate\Database\Eloquent\Relations\HasMany
-    {
-        return $this->hasMany(ShoppingList::class);
-    }
+    public function sharedLists(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+{
+    return $this->belongsToMany(ShoppingList::class, 'shopping_list_user');
+}
         /**
      * Проверяет, является ли пользователь администратором
      */
@@ -52,4 +52,6 @@ class User extends Authenticatable
     {
         return $this->role === 'admin';
     }
+
+    
 }

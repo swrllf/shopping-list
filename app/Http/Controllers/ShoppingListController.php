@@ -19,13 +19,11 @@ class ShoppingListController extends Controller
     }
     // Пункт 2: Показываем только свои списки или те, куда пригласили
     public function index()
-    {
-        // Берем списки только текущего пользователя
-        $myLists = \App\Models\ShoppingList::where('user_id', auth()->id())->get();
-    
-
-        return view('lists.index', compact('myLists'));
-    }
+{
+    $myLists = ShoppingList::where('user_id', Auth::id())->get();
+    $sharedLists = Auth::user()->sharedLists;
+    return view('lists.index', compact('myLists', 'sharedLists'));
+}
 
 
     // Пункт 2 и 5: Проверка владельца при просмотре
@@ -54,6 +52,38 @@ class ShoppingListController extends Controller
 
         return redirect()->route('lists.show', $list)->with('success', 'Вы присоединились к списку!');
     }
+    // Показывает форму для вставки ссылки
+public function joinForm()
+{
+    return view('lists.join');
+}
+
+// Обрабатывает вставленную ссылку
+public function joinByLink(Request $request)
+{
+    $request->validate(['link' => 'required|string']);
+
+    // Извлекаем токен из ссылки (последняя часть после /)
+    $link = rtrim($request->input('link'), '/');
+    $parts = explode('/', $link);
+    $token = end($parts);
+
+    // Ищем список по токену
+    $list = ShoppingList::where('share_token', $token)->first();
+
+    if (!$list) {
+        return back()->with('error', 'Список с таким токеном не найден. Проверьте ссылку.');
+    }
+
+    if ($list->user_id === Auth::id()) {
+        return redirect()->route('lists.show', $list)->with('success', 'Это ваш список.');
+    }
+
+    // Добавляем в участники
+    $list->members()->syncWithoutDetaching([Auth::id()]);
+
+    return redirect()->route('lists.show', $list)->with('success', 'Вы присоединились к списку!');
+}
 
         // Страница для админа: видеть все списки
     public function adminIndex()
@@ -86,8 +116,11 @@ class ShoppingListController extends Controller
 }
 public function show(ShoppingList $shoppingList)
 {
-    // Если это не владелец И не админ - выдаем 404
-    if ($shoppingList->user_id !== Auth::id() && !Auth::user()->isAdmin()) {
+    $isOwner = $shoppingList->user_id === Auth::id();
+    $isMember = $shoppingList->members->contains(Auth::id());
+    $isAdmin = Auth::user()->isAdmin();
+
+    if (!$isOwner && !$isMember && !$isAdmin) {
         abort(404);
     }
 

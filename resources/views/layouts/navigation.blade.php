@@ -19,6 +19,9 @@
                     <x-nav-link :href="route('lists.index')" :active="request()->routeIs('lists.*')">
                         {{ __('Мои списки') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('lists.join.form')" :active="request()->routeIs('lists.join.form')">
+                        {{ __('Присоединиться') }}
+                    </x-nav-link>
 
                     <!-- Ссылка для админа (скрывается, если включен режим пользователя) -->
                     @if(Auth::user()->isAdmin())
@@ -109,6 +112,9 @@
 
             <x-responsive-nav-link :href="route('lists.index')" :active="request()->routeIs('lists.*')">
                 {{ __('Мои списки') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('lists.join.form')" :active="request()->routeIs('lists.join.form')">
+                {{ __('Присоединиться') }}
             </x-responsive-nav-link>
 
             <!-- Ссылка для админа (скрывается в режиме пользователя) -->

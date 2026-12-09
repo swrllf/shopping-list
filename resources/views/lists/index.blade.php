@@ -26,12 +26,11 @@
 
                 <ul>
                     @forelse($myLists as $list)
-                        <li class="mb-2 p-3 rounded flex justify-between items-center shadow-sm" 
+                        <li class="mb-2 p-3 rounded flex justify-between items-center shadow-sm"
                             style="background-color: {{ $list->color }}20; border-left: 5px solid {{ $list->color }};">
-                            
+
                             <div>
-                                <a href="{{ route('lists.show', $list) }}"
-                                    class="font-bold text-lg hover:underline"
+                                <a href="{{ route('lists.show', $list) }}" class="font-bold text-lg hover:underline"
                                     style="color: {{ $list->color }};">
                                     {{ $list->title }}
                                 </a>
@@ -55,6 +54,25 @@
                         <li class="text-gray-500">У вас пока нет списков. Создайте первый!</li>
                     @endforelse
                 </ul>
+                @if($sharedLists->isNotEmpty())
+                    <h3 class="text-lg font-semibold text-gray-700 mt-6 mb-3">Списки, куда вас пригласили:</h3>
+                    <ul>
+                        @foreach($sharedLists as $list)
+                            <li class="mb-2 p-3 rounded flex justify-between items-center shadow-sm"
+                                style="background-color: {{ $list->color }}20; border-left: 5px solid {{ $list->color }};">
+                                <div>
+                                    <a href="{{ route('lists.show', $list) }}" class="font-bold text-lg hover:underline"
+                                        style="color: {{ $list->color }};">
+                                        {{ $list->title }}
+                                    </a>
+                                    <div class="text-xs text-gray-500 mt-1">
+                                        Владелец: {{ $list->user->name }}
+                                    </div>
+                                </div>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
             </div>
         </div>
     </div>
