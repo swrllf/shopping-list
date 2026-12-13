@@ -34,9 +34,11 @@ class User extends Authenticatable
 {
     return $this->belongsToMany(ShoppingList::class, 'shopping_list_user');
 }
-        /**
-     * Проверяет, является ли пользователь администратором
-     */
+        // Связь: у пользователя много своих списков
+    public function shoppingLists(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(ShoppingList::class);
+    }
     
     public function isAdmin(): bool
     {
