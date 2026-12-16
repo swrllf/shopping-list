@@ -9,7 +9,7 @@
 
                 <!-- Создать список (доступно всем авторизованным) -->
                 <form method="POST" action="{{ route('lists.store') }}" class="mb-6 flex gap-2 items-center">
-                    @csrf
+                    
                     <input type="text" name="title" placeholder="Название нового списка..."
                         class="border-gray-300 rounded-md shadow-sm w-full" required>
 

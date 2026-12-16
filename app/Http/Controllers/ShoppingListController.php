@@ -26,7 +26,6 @@ class ShoppingListController extends Controller
 }
 
 
-    // Пункт 2 и 5: Проверка владельца при просмотре
         // Пункт 2 и 5: Проверка владельца при просмотре
     public function store(Request $request)
 {
